@@ -56,7 +56,9 @@ SubUsage is one readable file, [`hooks/register.tsx`](hooks/register.tsx). It:
 
 Found a bug or have an idea? [Open an issue](https://github.com/SubUsage/subusage/issues). For security problems, see [SECURITY.md](SECURITY.md).
 
-If SubUsage saves you from hitting a limit mid-task, you can [buy me a coffee](https://paypal.me/SubUsage). Entirely optional; SubUsage is free either way.
+### Thank you for supporting SubUsage
+
+SubUsage is free, and always will be. If it's saved you from hitting a limit mid-task, a tip via [paypal.me/SubUsage](https://paypal.me/SubUsage) is hugely appreciated and helps keep it updated. Thank you!
 
 ---
 
