@@ -23,21 +23,27 @@ SubUsage puts your Claude plan usage right where you work: live, colour-coded gr
 
 ## Install
 
-**From the Claude plugin directory (recommended):** in the Claude app, click **+** next to the message box, then **Plugins**, search for **SubUsage**, and add it.
-
-**From GitHub, in a terminal session of Claude Code:**
-
-```
-/plugin install subusage --marketplace SubUsage/subusage
-```
-
-**From a shell:**
+**From a shell (recommended):** run this in PowerShell, Terminal or any command line. It installs SubUsage for Claude Code everywhere it runs, including the Code tab of the Claude desktop app.
 
 ```
 claude plugin install subusage --marketplace SubUsage/subusage
 ```
 
-Then start a new session. The SubUsage widget opens on its own, and the bar appears after Claude's first reply.
+You need [Git](https://git-scm.com) installed, and Claude Code's command-line tool, so that `claude` is recognised as a command.
+
+**Inside a terminal session of Claude Code:**
+
+```
+/plugin install subusage --marketplace SubUsage/subusage
+```
+
+**From the Claude plugin directory:** in the Claude app, click **+** next to the message box, then **Plugins**, search for **SubUsage**, and add it.
+
+Then start a new session and send any message. The SubUsage widget opens on its own, and the bar appears above the message box after Claude's first reply.
+
+**Installed successfully?** You'll see a bar like this just above the message box:
+
+![The SubUsage bar above the message box, showing Session 3% resetting Sun 5:40am and Week 20% resetting Sun 9:00pm, both in green](assets/bar-example.png)
 
 ## Using it
 
