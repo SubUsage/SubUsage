@@ -1,16 +1,21 @@
-SubUsage — Licence
+MIT License
 
-Copyright (c) 2026 SubUsage. All rights reserved.
+Copyright (c) 2026 SubUsage
 
-By buying SubUsage you get a personal licence to install and use it on the
-computers you yourself use. You may not resell, redistribute, publish or share
-copies of SubUsage, whether changed or not.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-SubUsage is provided "as is", without warranty of any kind. It is built on an
-early-access Claude Code feature that may change without notice, and it may
-stop working after a Claude Code update. To the extent the law allows, the
-author is not liable for any loss arising from its use. Nothing in this licence
-affects your statutory rights as a consumer.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-SubUsage is an independent tool and is not made by, endorsed by or affiliated
-with Anthropic. Claude is a trademark of Anthropic.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

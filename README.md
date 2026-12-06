@@ -1,71 +1,63 @@
 # SubUsage
 
-Your Claude plan usage, live, at a glance, in traffic-light colours.
+**Never get caught out by your Claude limits again.**
+
+SubUsage puts your Claude plan usage right where you work: live, colour-coded green, amber and red, with exact reset times in your own time zone. One glance, zero guesswork.
 
 ```
 ● Session 63% · Sun 12:40am   ● Week 13% · Sun 9:00pm
 ```
 
-- **Current session** (the 5-hour window) and **This week** (the 7-day window), each with its % used and when it resets.
-- **Traffic lights:** green under 50%, amber 50–79%, red 80% and over.
-- **Two places:** a one-line bar just above the message box, and a small widget beside the chat (minimise or expand it as you like).
+- **Both limits at once:** your current session (the 5-hour window) and this week (the 7-day window), each with how much you've used and when it resets.
+- **Traffic lights:** green under 50%, amber from 50%, red from 80%. You know where you stand before you start a big task.
+- **Always in view:** a one-line bar just above the message box, plus a small widget beside the chat that you can minimise or expand.
 - **Live:** updates whenever your usage moves by a whole percent, and checks again every minute.
 - **Your time zone:** reset times follow your computer's clock, including daylight-saving changes.
+- **Free and open source** under the MIT licence.
 
 > [!WARNING]
-> **Subscription plans only.** SubUsage reads the usage limits of a Claude subscription (Pro, Max, Team, Enterprise). If you use Claude Code with a pay-per-use API key there are no such limits to show, and the widget and bar stay empty.
+> **Subscription plans only.** SubUsage shows the usage limits of a Claude subscription (Pro, Max, Team, Enterprise). If you use Claude Code with a pay-per-use API key, there are no such limits to show, and the widget and bar stay empty.
 
 > [!NOTE]
-> **Built on an early-access feature.** SubUsage is a Claude Code mod. Anthropic describes the mod interface as early access that *may change between releases without notice*, so a Claude Code update could stop it working until a new version of SubUsage is released. When a fix is out you'll get an email with the new download; install it the same way (see Updating).
+> **Built on an early-access feature.** SubUsage is a Claude Code mod. Anthropic describes the mod interface as early access that *may change between releases without notice*, so a Claude Code update could stop SubUsage working until a fixed version is released. Updates arrive automatically when you install from the Claude directory.
 
 ## Install
 
-1. **Unzip** the download somewhere you'll keep it, for example your `Documents` folder. You'll get a folder called `subusage`. Don't delete it afterwards.
-2. **Install it**, using whichever way you run Claude Code. Replace the example path with where your `subusage` folder actually is.
+**From the Claude plugin directory (recommended):** in the Claude app, click **+** next to the message box, then **Plugins**, search for **SubUsage**, and add it.
 
-   **Claude desktop app:** click **+** next to the message box, then **Plugins**, then **Add marketplace**. Enter the full path of the `subusage` folder (for example `C:\Users\you\Documents\subusage`), then **Add plugin** and pick **subusage**.
+**From GitHub, in a terminal session of Claude Code:**
 
-   **Claude Code in a terminal**, at the prompt:
+```
+/plugin install subusage --marketplace SubUsage/subusage
+```
 
-   ```
-   /plugin install subusage --marketplace C:\Users\you\Documents\subusage
-   ```
+**From a shell:**
 
-   Answer `y` to add the marketplace, then press Enter to install for your user.
+```
+claude plugin install subusage --marketplace SubUsage/subusage
+```
 
-   **From a shell (PowerShell, Terminal):**
-
-   ```
-   claude plugin install subusage --marketplace C:\Users\you\Documents\subusage
-   ```
-
-   On a Mac or Linux the path looks like `~/Documents/subusage`.
-
-3. **Start a new session.** The SubUsage widget opens on its own, and the bar appears after Claude's first reply.
+Then start a new session. The SubUsage widget opens on its own, and the bar appears after Claude's first reply.
 
 ## Using it
 
 - If you close the widget, type `/subusage` to bring it back.
-- Numbers appear after Claude's first reply in a session: Claude reports your usage with each reply. Usage from your other devices shows up after your next reply here.
+- Numbers appear after Claude's first reply in a session, because Claude reports your usage with each reply. Usage from your other devices shows up after your next reply here.
 
-## Updating
+## What SubUsage runs and sends
 
-Download the new zip, unzip it over your existing `subusage` folder (replacing the files), then run:
+SubUsage is one readable file, [`hooks/register.tsx`](hooks/register.tsx). It:
 
-```
-claude plugin update subusage
-```
+- **Reads** the usage figures Claude Code already reports for your session (percentage used and reset time for each limit). Nothing else from your conversations is read.
+- **Runs one command on your computer** to learn your time zone, so reset times show in your local time: `powershell -NoProfile -NonInteractive -Command "Get-Date -Format 'zzz'"` on Windows, or `date +%z` on macOS and Linux. It runs this when a session starts and once an hour.
+- **Sends nothing anywhere.** No network requests, no analytics, no tracking, no personal data stored.
 
-or, in the desktop app, remove SubUsage under **+ → Plugins** and add it again.
+## Support
 
-## Uninstalling
+Found a bug or have an idea? [Open an issue](https://github.com/SubUsage/subusage/issues). For security problems, see [SECURITY.md](SECURITY.md).
 
-```
-claude plugin uninstall subusage
-```
+If SubUsage saves you from hitting a limit mid-task, you can [buy me a coffee](https://paypal.me/SubUsage). Entirely optional; SubUsage is free either way.
 
-or remove it under **+ → Plugins** in the desktop app, then delete the `subusage` folder.
+---
 
-## Help and refunds
-
-If SubUsage doesn't work for you within 14 days of buying, reply to your receipt email for a refund.
+*SubUsage is an independent project and is not made by, endorsed by or affiliated with Anthropic. Claude is a trademark of Anthropic.*
