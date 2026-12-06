@@ -52,11 +52,26 @@ Then start a new session and send any message. The SubUsage widget opens on its 
 
 ## What SubUsage runs and sends
 
-SubUsage is one readable file, [`hooks/register.tsx`](hooks/register.tsx). It:
+SubUsage is a Claude Code mod: one readable file, [`hooks/register.tsx`](hooks/register.tsx), with no compiled or hidden code.
 
-- **Reads** the usage figures Claude Code already reports for your session (percentage used and reset time for each limit). Nothing else from your conversations is read.
-- **Runs one command on your computer** to learn your time zone, so reset times show in your local time: `powershell -NoProfile -NonInteractive -Command "Get-Date -Format 'zzz'"` on Windows, or `date +%z` on macOS and Linux. It runs this when a session starts and once an hour.
-- **Sends nothing anywhere.** No network requests, no analytics, no tracking, no personal data stored.
+**What it sends, and where:** nothing, anywhere. SubUsage makes no network requests and has no analytics or tracking. It stores only the latest usage figures, in Claude Code's own session state on your computer, so the bar can redraw.
+
+**What it reads:** the usage figures Claude Code already reports for your session: the percentage used and the reset time of your 5-hour and 7-day limits. Nothing else from your conversations is read.
+
+**Which programs it runs, and why:** one command, to learn your computer's time zone so reset times show in your local time instead of UTC. The command only prints your UTC offset, such as `+01:00`.
+
+- On macOS and Linux: `date +%z`
+- On Windows, where there is no `date` command: `powershell -NoProfile -NonInteractive -Command "Get-Date -Format 'zzz'"`
+
+It runs when a session starts and once an hour after that, to pick up daylight-saving changes. Both commands are written out in full in the code.
+
+**What each hook does:**
+
+- `session.start`: adds the `/subusage` command, reads your time zone, loads the current usage figures, and opens the widget.
+- `session.measure`: updates the figures whenever Claude Code reports that your usage has moved.
+- `command.run`: reopens the widget when you type `/subusage`.
+- `ui.render` (widget): draws the widget beside the chat.
+- `ui.render` (above the prompt): draws the one-line bar above the message box.
 
 ## Support
 

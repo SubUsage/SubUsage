@@ -26,21 +26,27 @@ const parseOffset = (s: string) => {
   return m[1] === '-' ? -mins : mins
 }
 
+// Each command is written out in full in its call. Both only print the
+// computer's UTC offset (such as +01:00); nothing is sent anywhere.
+const offsetFrom = (r: { exitCode: number; stdout: string }) =>
+  r.exitCode === 0 ? parseOffset(r.stdout) : undefined
+
 const readHostOffset = async ($: EngineInterface) => {
-  const attempts: string[][] = [
-    ['date', '+%z'], // macOS, Linux
-    ['powershell', '-NoProfile', '-NonInteractive', '-Command', "Get-Date -Format 'zzz'"], // Windows
-  ]
-  for (const argv of attempts) {
-    try {
-      const r = await $.process.run(argv)
-      const parsed = r.exitCode === 0 ? parseOffset(r.stdout) : undefined
-      if (parsed !== undefined) return parsed
-    } catch {
-      // not on this OS; try the next
-    }
+  // macOS and Linux
+  try {
+    const fromDate = offsetFrom(await $.process.run(['date', '+%z']))
+    if (fromDate !== undefined) return fromDate
+  } catch {
+    // no `date` command here (Windows); try PowerShell
   }
-  return undefined
+  // Windows
+  try {
+    return offsetFrom(
+      await $.process.run(['powershell', '-NoProfile', '-NonInteractive', '-Command', "Get-Date -Format 'zzz'"]),
+    )
+  } catch {
+    return undefined
+  }
 }
 
 const resets = (iso?: string) => {
@@ -48,9 +54,9 @@ const resets = (iso?: string) => {
   const utc = new Date(iso)
   if (Number.isNaN(utc.getTime())) return ''
   const d = new Date(utc.getTime() + offsetMinutes * 60_000)
-  const h = d.getUTCHours()
-  const m = String(d.getUTCMinutes()).padStart(2, '0')
-  return `${DAYS[d.getUTCDay()]} ${h % 12 || 12}:${m}${h < 12 ? 'am' : 'pm'}`
+  const hours = d.getUTCHours()
+  const minutes = String(d.getUTCMinutes()).padStart(2, '0')
+  return `${DAYS[d.getUTCDay()]} ${hours % 12 || 12}:${minutes}${hours < 12 ? 'am' : 'pm'}`
 }
 
 const toWindows = (list: readonly { kind: string; percentUsed: number; resetsAt?: string }[]) =>
